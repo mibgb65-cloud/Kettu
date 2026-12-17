@@ -143,9 +143,9 @@ const theme = EditorView.theme({
   },
   '.cm-content': {
     padding: 'var(--box-padding)',
-    // Fills a fixed box, so a press anywhere in it lands in the text.
-    minHeight: 'var(--box-min-height)',
-    alignSelf: 'stretch',
+    // Fill short drafts without stretching the content box to the viewport. CodeMirror
+    // observes this box to decide whether to update visible lines while scrolling.
+    minHeight: 'max(100%, var(--box-min-height))',
     fontSize: 'var(--thread-prose-size, 14px)',
     caretColor: 'var(--control-on)',
     // Otherwise the content grows to its longest line, and the placeholder's 100% would be its
